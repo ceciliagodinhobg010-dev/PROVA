@@ -1,0 +1,40 @@
+
+<%- include('../cabecalho.ejs')%>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>Lista de Professores</h2>
+            <a href="/professor/add" class="btn btn-success">+ Novo Professor</a>
+        </div>
+        <form method="post">
+        <input type="text" name="pesquisar" placeholder="Pesquisar por nome">
+        <input type="submit" value="Buscar">
+        </form> 
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Formação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%professores.forEach(professor => {%>
+                    <tr>
+                        <td><%=professor.nome%></td>
+                        <td><%=professor.formacao%></td>
+                        <td>
+
+                            <a href="/professor/del/<%=professor.id%>" class="link">EXCLUIR</a>
+                            <a href="/professor/edt/<%=professor.id%>" class="link">EDITAR</a>
+                        </td>
+                    </tr>
+                    <%})%>
+                    
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<%- include('../rodape.ejs')%>

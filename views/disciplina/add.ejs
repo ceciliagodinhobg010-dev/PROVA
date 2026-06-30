@@ -1,0 +1,62 @@
+
+<%- include('../cabecalho.ejs')%>
+<main class="container">
+        <a href="/disciplina/lst" class="back-link">← Voltar para lista</a>
+
+        <div class="form-container">
+            <h2>Cadastrar Nova Disciplina</h2>
+            
+            <form method="post" >
+                <div class="form-group">
+                    <label for="nome">Nome</label>
+                    <input 
+                        type="text" 
+                        id="nome" 
+                        name="nome" 
+                        
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="carga_horaria">Carga Horária</label>
+                    <input 
+                        type="number" 
+                        id="carga_horaria" 
+                        name="carga_horaria" 
+                        
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="semestre">Semestre</label>
+                    <input 
+                        type="number" 
+                        id="semestre" 
+                        name="semestre" 
+                        
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="professor_responsavel">Professor Responsável</label>
+                    <input 
+                        type="text" 
+                        id="professor_responsavel" 
+                        name="professor_responsavel" 
+                        
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="sala">Sala</label>
+                    <input 
+                        type="text" 
+                        id="sala" 
+                        name="sala" 
+                        
+                    >
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-success">Cadastrar</button>
+                    <a href="/disciplina/lst" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+<%- include('../rodape.ejs')%>

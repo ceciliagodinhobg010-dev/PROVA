@@ -1,0 +1,46 @@
+
+<%- include('../cabecalho.ejs')%>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>Lista de Disciplinas</h2>
+            <a href="/disciplina/add" class="btn btn-success">+ Nova Disciplina</a>
+        </div>
+        <form method="post">
+        <input type="text" name="pesquisar" placeholder="Pesquisar por nome">
+        <input type="submit" value="Buscar">
+        </form> 
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Carga Horária</th>
+                        <th>Semestre</th>
+                        <th>Professor Responsável</th>
+                        <th>Sala</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%disciplinas.forEach(disciplina => {%>
+                    <tr>
+                        <td><%=disciplina.nome%></td>
+                        <td><%=disciplina.carga_horaria%></td>
+                        <td><%=disciplina.semestre%></td>
+                        <td><%=disciplina.professor_responsavel%></td>
+                        <td><%=disciplina.sala%></td>
+                        <td>
+
+                            <a href="/disciplina/del/<%=disciplina.id%>" class="link">EXCLUIR</a>
+                            <a href="/disciplina/edt/<%=disciplina.id%>" class="link">EDITAR</a>
+                        </td>
+                    </tr>
+                    <%})%>
+                    
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<%- include('../rodape.ejs')%>

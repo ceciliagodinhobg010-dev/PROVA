@@ -1,0 +1,37 @@
+
+<%-include('../cabecalho.ejs')%>
+ <header>
+        <h3>Editar Disciplina</h3>
+      </header>
+      <div class="content">
+        <form id="form-disciplina" method="post" autocomplete="off" >
+          <div class="grid">
+            <div>
+              <label for="nome">Nome da Disciplina</label>
+              <input id="nome" value="<%=disciplina.nome%>" name="nome" type="text" placeholder="Ex: Matemática" required>
+            </div>
+            <div>
+              <label for="carga_horaria">Carga Horária</label>
+              <input id="carga_horaria" value="<%=disciplina.carga_horaria%>" name="carga_horaria" type="number" placeholder="Ex: 80" required>
+            </div>
+            <div>
+              <label for="semestre">Semestre</label>
+              <input id="semestre" value="<%=disciplina.semestre%>" name="semestre" type="number" placeholder="Ex: 1" required>
+            </div>
+            <div>
+              <label for="professor_responsavel">Professor Responsável</label>
+              <input id="professor_responsavel" value="<%=disciplina.professor_responsavel%>" name="professor_responsavel" type="text" placeholder="Ex: Dr. Silva" required>
+            </div>
+            <div>
+              <label for="sala">Sala</label>
+              <input id="sala" value="<%=disciplina.sala%>" name="sala" type="text" placeholder="Ex: A101" required>
+            </div>
+           <div class="field-help">Os campos com * são obrigatórios.</div>
+          <footer>
+            <a type="button" class="btn ghost" id="btn-cancelar" href="/disciplina/lst">Cancelar</a>
+            <button type="submit" class="btn primary">Editar Disciplina</button>
+          </footer>
+        </form>
+      </div>
+
+  <%-include('../rodape.ejs')%>
